@@ -10,7 +10,7 @@
   "author": "Bike Ottawa & OSM Ottawa",
   "license": "MIT",
   "devDependencies": {
-    "js-yaml": "*",
-    "standard": "*"
+    "js-yaml": "^5.6",
+    "standard": "^17.1"
   }
 }
