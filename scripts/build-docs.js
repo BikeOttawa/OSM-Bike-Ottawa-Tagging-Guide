@@ -3,7 +3,7 @@ const path = require('path')
 const yaml = require('js-yaml')
 
 // Documentation Metadata
-const documentation = yaml.safeLoad(fs.readFileSync(path.join(__dirname, '..', 'documentation.yml'), 'utf8'))
+const documentation = yaml.load(fs.readFileSync(path.join(__dirname, '..', 'documentation.yml'), 'utf8'))
 const {toc, paths, images} = documentation
 
 // Create write stream to ./README.md
@@ -25,7 +25,7 @@ toc.forEach(filepath => {
     case '.yml': {
       filepath = path.join(__dirname, '..', filepath)
       const {name} = path.parse(filepath)
-      const schema = yaml.safeLoad(fs.readFileSync(filepath, 'utf8'))
+      const schema = yaml.load(fs.readFileSync(filepath, 'utf8'))
 
       // Markdown Attributes
       const introduction = schema.introduction
